@@ -1,102 +1,166 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <meta charset="UTF-8">
-  <title>Game Day Grub</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Game Day Grub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- CSS (uiterlijk) -->
-  <style>
-    body {
-      margin: 0;
-      background: #0f0f0f;
-      color: white;
-      font-family: Arial, sans-serif;
-    }
+<style>
+* { box-sizing: border-box; }
 
-    header {
-      background: black;
-      padding: 15px 30px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b0b0b;
+  color: #fff;
+}
 
-    .logo {
-      color: orange;
-      font-weight: bold;
-      font-size: 20px;
-    }
+/* TOP BAR */
+header {
+  background: #000;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
 
-    .hero {
-      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.9)),
-        url("https://images.unsplash.com/photo-1505842465776-3a8cba3f8ed8");
-      background-size: cover;
-      padding: 80px 30px;
-    }
+.logo {
+  color: #ff9f1c;
+  font-weight: bold;
+  font-size: 22px;
+}
 
-    .hero h1 {
-      font-size: 36px;
-    }
+/* HERO */
+.hero {
+  background:
+    linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.95)),
+    url("https://images.unsplash.com/photo-1505842465776-3a8cba3f8ed8");
+  background-size: cover;
+  background-position: center;
+  padding: 90px 30px;
+}
 
-    .buttons button {
-      padding: 12px 20px;
-      margin-right: 10px;
-      border-radius: 25px;
-      border: none;
-      cursor: pointer;
-    }
+.hero h1 { font-size: 36px; margin-bottom: 10px; }
+.hero p { opacity: 0.85; max-width: 500px; }
 
-    .primary {
-      background: orange;
-      font-weight: bold;
-    }
+.hero-buttons button {
+  margin-top: 20px;
+  margin-right: 10px;
+  padding: 12px 22px;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+}
 
-    .products {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-      gap: 20px;
-      padding: 30px;
-    }
+.primary {
+  background: #ff9f1c;
+  color: #000;
+  font-weight: bold;
+}
 
-    .card {
-      background: #1c1c1c;
-      border-radius: 15px;
-      padding: 15px;
-      text-align: center;
-    }
+/* APP LAYOUT */
+.app {
+  display: flex;
+  max-width: 1200px;
+  margin: -40px auto 120px;
+  gap: 25px;
+  padding: 0 20px;
+}
 
-    .card img {
-      height: 100px;
-    }
+/* SIDEBAR */
+.sidebar {
+  width: 220px;
+  background: #111;
+  border-radius: 18px;
+  padding: 20px;
+  opacity: 0.9;
+}
 
-    .card button {
-      background: #2ecc71;
-      border: none;
-      border-radius: 50%;
-      width: 40px;
-      height: 40px;
-      cursor: pointer;
-      margin-top: 10px;
-    }
+.sidebar h3 {
+  margin-top: 0;
+  color: #ff9f1c;
+}
 
-    footer {
-      position: fixed;
-      bottom: 0;
-      width: 100%;
-      background: black;
-      padding: 15px 30px;
-      display: flex;
-      justify-content: space-between;
-    }
-  </style>
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+/* PRODUCTS */
+.shop {
+  flex: 1;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+/* CARD */
+.card {
+  background: linear-gradient(180deg, #1c1c1c, #121212);
+  border-radius: 18px;
+  padding: 15px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+.card img {
+  height: 110px;
+  object-fit: contain;
+}
+
+.card h4 {
+  margin: 10px 0 5px;
+}
+
+.card p {
+  color: #2ecc71;
+}
+
+.card button {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: #2ecc71;
+  border: none;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* CART BAR */
+footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: #000;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.payments img {
+  height: 28px;
+  margin-left: 10px;
+}
+</style>
 </head>
 
 <body>
 
 <header>
   <div class="logo">🍔 GAME DAY GRUB</div>
-
   <select onchange="changeLanguage(this.value)">
     <option value="nl">NL</option>
     <option value="en">EN</option>
@@ -106,73 +170,99 @@
 
 <section class="hero">
   <h1 id="title">Sla de wachtrij over</h1>
-  <p id="text">
-    Bestel je favoriete snacks en haal ze direct op tijdens de wedstrijd.
-  </p>
+  <p id="text">Bestel je favoriete snacks en haal ze direct op tijdens de wedstrijd.</p>
 
-  <div class="buttons">
+  <div class="hero-buttons">
     <button class="primary">Bezorging</button>
     <button>Zelf afhalen</button>
   </div>
 </section>
 
-<section class="products">
-  <div class="card">
-    <img src="https://i.imgur.com/5b3EJ6p.png">
-    <h3>Premium Burger</h3>
-    <p>€8,50</p>
-    <button onclick="addToCart()">+</button>
-  </div>
+<div class="app">
 
-  <div class="card">
-    <img src="https://i.imgur.com/9ZQZ6ZQ.png">
-    <h3>Friet</h3>
-    <p>€4,00</p>
-    <button onclick="addToCart()">+</button>
-  </div>
+  <aside class="sidebar">
+    <h3>Menu</h3>
+    <ul>
+      <li>Burgers</li>
+      <li>Snacks</li>
+      <li>Hotdogs</li>
+      <li>Dranken</li>
+    </ul>
+  </aside>
 
-  <div class="card">
-    <img src="https://i.imgur.com/8qQ1G2G.png">
-    <h3>Hotdog</h3>
-    <p>€3,00</p>
-    <button onclick="addToCart()">+</button>
-  </div>
-</section>
+  <main class="shop">
+    <div class="products">
+
+      <div class="card">
+        <img src="https://pngimg.com/uploads/burger_sandwich/burger_sandwich_PNG4135.png">
+        <h4>Premium Burger</h4>
+        <p>€8,50</p>
+        <button onclick="add()">+</button>
+      </div>
+
+      <div class="card">
+        <img src="https://pngimg.com/uploads/fries/fries_PNG38.png">
+        <h4>Friet</h4>
+        <p>€4,00</p>
+        <button onclick="add()">+</button>
+      </div>
+
+      <div class="card">
+        <img src="https://pngimg.com/uploads/hot_dog/hot_dog_PNG102.png">
+        <h4>Hotdog Classic</h4>
+        <p>€3,00</p>
+        <button onclick="add()">+</button>
+      </div>
+
+      <div class="card">
+        <img src="https://pngimg.com/uploads/beer/beer_PNG2387.png">
+        <h4>Bier</h4>
+        <p>€5,00</p>
+        <button onclick="add()">+</button>
+      </div>
+
+    </div>
+  </main>
+</div>
 
 <footer>
   <span id="cart">🛒 0 items</span>
+
+  <div class="payments">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Ideal_logo.png">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_Pay_logo.svg">
+  </div>
+
   <button class="primary">Bestellen</button>
 </footer>
 
-<!-- JavaScript (logica) -->
 <script>
-  let cartCount = 0;
+let count = 0;
+function add() {
+  count++;
+  document.getElementById("cart").innerText = "🛒 " + count + " items";
+}
 
-  function addToCart() {
-    cartCount++;
-    document.getElementById("cart").innerText =
-      "🛒 " + cartCount + " items";
+const t = {
+  nl: {
+    title: "Sla de wachtrij over",
+    text: "Bestel je favoriete snacks en haal ze direct op tijdens de wedstrijd."
+  },
+  en: {
+    title: "Skip the line",
+    text: "Order your favorite snacks and pick them up instantly."
+  },
+  fr: {
+    title: "Évitez la file d'attente",
+    text: "Commandez vos snacks préférés et récupérez-les immédiatement."
   }
+};
 
-  const text = {
-    nl: {
-      title: "Sla de wachtrij over",
-      text: "Bestel je favoriete snacks en haal ze direct op tijdens de wedstrijd."
-    },
-    en: {
-      title: "Skip the line",
-      text: "Order your favorite snacks and pick them up instantly."
-    },
-    fr: {
-      title: "Évitez la file d'attente",
-      text: "Commandez vos snacks préférés et récupérez-les immédiatement."
-    }
-  };
-
-  function changeLanguage(lang) {
-    document.getElementById("title").innerText = text[lang].title;
-    document.getElementById("text").innerText = text[lang].text;
-  }
+function changeLanguage(l) {
+  title.innerText = t[l].title;
+  text.innerText = t[l].text;
+}
 </script>
 
 </body>
