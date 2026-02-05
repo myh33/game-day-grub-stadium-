@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <title>Game Day Grub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- CSS (uiterlijk) -->
+  <style>
+    body {
+      margin: 0;
+      background: #0f0f0f;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background: black;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: orange;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.9)),
+        url("https://images.unsplash.com/photo-1505842465776-3a8cba3f8ed8");
+      background-size: cover;
+      padding: 80px 30px;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+    }
+
+    .buttons button {
+      padding: 12px 20px;
+      margin-right: 10px;
+      border-radius: 25px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .primary {
+      background: orange;
+      font-weight: bold;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 20px;
+      padding: 30px;
+    }
+
+    .card {
+      background: #1c1c1c;
+      border-radius: 15px;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .card img {
+      height: 100px;
+    }
+
+    .card button {
+      background: #2ecc71;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    footer {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: black;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🍔 GAME DAY GRUB</div>
+
+  <select onchange="changeLanguage(this.value)">
+    <option value="nl">NL</option>
+    <option value="en">EN</option>
+    <option value="fr">FR</option>
+  </select>
+</header>
+
+<section class="hero">
+  <h1 id="title">Sla de wachtrij over</h1>
+  <p id="text">
+    Bestel je favoriete snacks en haal ze direct op tijdens de wedstrijd.
+  </p>
+
+  <div class="buttons">
+    <button class="primary">Bezorging</button>
+    <button>Zelf afhalen</button>
+  </div>
+</section>
+
+<section class="products">
+  <div class="card">
+    <img src="https://i.imgur.com/5b3EJ6p.png">
+    <h3>Premium Burger</h3>
+    <p>€8,50</p>
+    <button onclick="addToCart()">+</button>
+  </div>
+
+  <div class="card">
+    <img src="https://i.imgur.com/9ZQZ6ZQ.png">
+    <h3>Friet</h3>
+    <p>€4,00</p>
+    <button onclick="addToCart()">+</button>
+  </div>
+
+  <div class="card">
+    <img src="https://i.imgur.com/8qQ1G2G.png">
+    <h3>Hotdog</h3>
+    <p>€3,00</p>
+    <button onclick="addToCart()">+</button>
+  </div>
+</section>
+
+<footer>
+  <span id="cart">🛒 0 items</span>
+  <button class="primary">Bestellen</button>
+</footer>
+
+<!-- JavaScript (logica) -->
+<script>
+  let cartCount = 0;
+
+  function addToCart() {
+    cartCount++;
+    document.getElementById("cart").innerText =
+      "🛒 " + cartCount + " items";
+  }
+
+  const text = {
+    nl: {
+      title: "Sla de wachtrij over",
+      text: "Bestel je favoriete snacks en haal ze direct op tijdens de wedstrijd."
+    },
+    en: {
+      title: "Skip the line",
+      text: "Order your favorite snacks and pick them up instantly."
+    },
+    fr: {
+      title: "Évitez la file d'attente",
+      text: "Commandez vos snacks préférés et récupérez-les immédiatement."
+    }
+  };
+
+  function changeLanguage(lang) {
+    document.getElementById("title").innerText = text[lang].title;
+    document.getElementById("text").innerText = text[lang].text;
+  }
+</script>
+
+</body>
+</html>
